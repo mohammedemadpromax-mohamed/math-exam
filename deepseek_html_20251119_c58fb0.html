@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>امتحان رياضيات - حساب المثلثات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #2a6b3c 0%, #3a9c5a 100%);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .container::before {
+            content: "π √ Δ θ";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 24px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        .container::after {
+            content: "sin cos tan";
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 24px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #2a6b3c;
+            position: relative;
+            z-index: 1;
+        }
+        h1 {
+            color: #2a6b3c;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        h2 {
+            color: #2c3e50;
+            margin: 20px 0 10px;
+            text-align: center;
+        }
+        .description {
+            color: #666;
+            font-size: 18px;
+        }
+        .user-info {
+            background: #f5f2ee;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid #e0d6c8;
+            position: relative;
+            z-index: 1;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2a6b3c;
+            text-align: right;
+        }
+        input[type="text"],
+        input[type="tel"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0d6c8;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus,
+        input[type="tel"]:focus {
+            border-color: #2a6b3c;
+            outline: none;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background-color: #fff;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            position: relative;
+            z-index: 1;
+        }
+        .question-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .question-number {
+            background: #2a6b3c;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: 15px;
+            flex-shrink: 0;
+        }
+        .question-text {
+            font-weight: bold;
+            font-size: 18px;
+            color: #2c3e50;
+            text-align: right;
+            flex-grow: 1;
+        }
+        .options {
+            margin-right: 20px;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 12px;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: normal;
+            color: #333;
+            text-align: right;
+            position: relative;
+        }
+        .options label:hover {
+            background-color: #f5f2ee;
+            border-color: #e0d6c8;
+        }
+        .options input {
+            margin-left: 10px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            z-index: 1;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(42, 107, 60, 0.4);
+        }
+        .results {
+            margin-top: 30px;
+            padding: 25px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+        .score {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2a6b3c;
+            padding: 15px;
+            background: #f5f2ee;
+            border-radius: 10px;
+        }
+        .wrong-answers {
+            margin-top: 20px;
+        }
+        .wrong-answer {
+            background-color: #ffeaea;
+            border: 1px solid #ffcccc;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .wrong-answer .question-text {
+            color: #c0392b;
+            margin-bottom: 10px;
+        }
+        .correct-answer {
+            color: #2a6b3c;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .user-answer {
+            color: #c0392b;
+            font-weight: bold;
+        }
+        .send-btn {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .send-btn:hover {
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, #2a6b3c 0%, #3a9c5a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .submit-btn:hover {
+            box-shadow: 0 5px 15px rgba(42, 107, 60, 0.4);
+        }
+        .whatsapp-form {
+            margin-top: 20px;
+            padding: 20px;
+            border: 2px dashed #25D366;
+            border-radius: 10px;
+            background-color: #e6f7ee;
+        }
+        .whatsapp-form h3 {
+            color: #128C7E;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .phone-note {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: white;
+            font-size: 14px;
+        }
+        .developer {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .math-decoration {
+            text-align: center;
+            margin: 10px 0;
+            font-size: 20px;
+            color: #2a6b3c;
+        }
+        .timer {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #2a6b3c;
+            margin-bottom: 15px;
+            background: #f5f2ee;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .auto-capture-notice {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            .question {
+                padding: 15px;
+            }
+            .question-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .question-number {
+                margin-left: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📐 امتحان رياضيات - حساب المثلثات</h1>
+            <p class="description">📝 اختر الإجابة الصحيحة مما بين أ، ب، ج، د</p>
+            <div class="math-decoration">π √ Δ θ sin cos tan</div>
+            <div class="timer" id="timer">⏱️ الوقت المتبقي: 45:00</div>
+            <div class="auto-capture-notice">
+                📸 سيتم التقاط صورة للنتيجة تلقائياً وإرسالها للمعلم عند انتهاء الوقت
+                ⚠️ يجب إرسال الصورة يدويًا إلى المعلم، والذين لم يرسلوا الصورة يعدون لم يمتحنوا
+            </div>
+            <div class="warning" id="warning" style="display: none;">
+                ⚠️ لقد غادرت الامتحان! سيتم تغيير ترتيب الأسئلة خلال <span id="countdown">5</span> ثوانٍ
+            </div>
+        </header>
+        
+        <div class="user-info">
+            <div class="input-group">
+                <label for="user-name">👤 الاسم بالكامل:</label>
+                <input type="text" id="user-name" placeholder="أدخل اسمك هنا">
+            </div>
+            <div class="input-group">
+                <label for="user-phone">📞 رقم الهاتف (مع مفتاح الدولة):</label>
+                <input type="tel" id="user-phone" placeholder="+20" value="+20">
+            </div>
+        </div>
+        
+        <form id="quiz-form">
+            <h2>📚 اختر الإجابة الصحيحة مما بين أ، ب، ج، د</h2>
+            
+            <!-- سيتم إضافة الأسئلة هنا ديناميكياً -->
+            
+            <button type="button" id="submit-btn" class="submit-btn">
+                <i class="fas fa-paper-plane"></i> إنهاء الامتحان وإرسال النتيجة
+            </button>
+        </form>
+
+        <div class="results" id="results">
+            <div class="score" id="score"></div>
+            
+            <div class="wrong-answers" id="wrong-answers">
+                <!-- سيتم عرض الأسئلة الخاطئة والإجابات الصحيحة هنا -->
+            </div>
+            
+            <div class="whatsapp-form">
+                <h3>📱 إرسال النتيجة عبر واتساب</h3>
+                <p class="phone-note">سيتم الإرسال إلى الرقم: +201206190566 (مصر)</p>
+                <button type="button" class="send-btn" id="send-btn">
+                    <i class="fab fa-whatsapp"></i> إرسال النتيجة كصورة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 امتحان رياضيات. جميع الحقوق محفوظة.</p>
+        <p class="developer">تم التطوير بواسطة: محمد عماد عبد العاطي</p>
+    </footer>
+
+    <script>
+        // جميع الأسئلة من الدرس الأول في حساب المثلثات مع الإجابات الصحيحة
+        const allQuestions = [
+            {
+                id: 1,
+                text: "ما هي قيمة sin(30°)؟",
+                options: [
+                    { value: "a", text: "1/2" },
+                    { value: "b", text: "√3/2" },
+                    { value: "c", text: "1" },
+                    { value: "d", text: "0" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 2,
+                text: "ما هي قيمة cos(60°)؟",
+                options: [
+                    { value: "a", text: "1/2" },
+                    { value: "b", text: "√3/2" },
+                    { value: "c", text: "1" },
+                    { value: "d", text: "0" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 3,
+                text: "ما هي قيمة tan(45°)؟",
+                options: [
+                    { value: "a", text: "1" },
+                    { value: "b", text: "√3" },
+                    { value: "c", text: "1/√3" },
+                    { value: "d", text: "0" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 4,
+                text: "ما هي قيمة sin(90°)؟",
+                options: [
+                    { value: "a", text: "0" },
+                    { value: "b", text: "1/2" },
+                    { value: "c", text: "√3/2" },
+                    { value: "d", text: "1" }
+                ],
+                correct: "d"
+            },
+            {
+                id: 5,
+                text: "ما هي قيمة cos(0°)؟",
+                options: [
+                    { value: "a", text: "0" },
+                    { value: "b", text: "1/2" },
+                    { value: "c", text: "√3/2" },
+                    { value: "d", text: "1" }
+                ],
+                correct: "d"
+            },
+            {
+                id: 6,
+                text: "ما هي قيمة tan(0°)؟",
+                options: [
+                    { value: "a", text: "0" },
+                    { value: "b", text: "1" },
+                    { value: "c", text: "√3" },
+                    { value: "d", text: "غير معرف" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 7,
+                text: "ما هي العلاقة بين sin و cos؟",
+                options: [
+                    { value: "a", text: "sin²θ + cos²θ = 1" },
+                    { value: "b", text: "sinθ + cosθ = 1" },
+                    { value: "c", text: "sinθ = 1/cosθ" },
+                    { value: "d", text: "cosθ = 1/sinθ" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 8,
+                text: "ما هي قيمة sin(180°)؟",
+                options: [
+                    { value: "a", text: "1" },
+                    { value: "b", text: "-1" },
+                    { value: "c", text: "0" },
+                    { value: "d", text: "1/2" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 9,
+                text: "ما هي قيمة cos(90°)؟",
+                options: [
+                    { value: "a", text: "1" },
+                    { value: "b", text: "-1" },
+                    { value: "c", text: "0" },
+                    { value: "d", text: "1/2" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 10,
+                text: "ما هي قيمة tan(90°)؟",
+                options: [
+                    { value: "a", text: "0" },
+                    { value: "b", text: "1" },
+                    { value: "c", text: "-1" },
+                    { value: "d", text: "غير معرف" }
+                ],
+                correct: "d"
+            },
+            {
+                id: 11,
+                text: "ما هي قيمة sin(45°)؟",
+                options: [
+                    { value: "a", text: "1/2" },
+                    { value: "b", text: "√2/2" },
+                    { value: "c", text: "√3/2" },
+                    { value: "d", text: "1" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 12,
+                text: "ما هي قيمة cos(45°)؟",
+                options: [
+                    { value: "a", text: "1/2" },
+                    { value: "b", text: "√2/2" },
+                    { value: "c", text: "√3/2" },
+                    { value: "d", text: "1" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 13,
+                text: "ما هي قيمة sin(60°)؟",
+                options: [
+                    { value: "a", text: "1/2" },
+                    { value: "b", text: "√2/2" },
+                    { value: "c", text: "√3/2" },
+                    { value: "d", text: "1" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 14,
+                text: "ما هي قيمة cos(30°)؟",
+                options: [
+                    { value: "a", text: "1/2" },
+                    { value: "b", text: "√2/2" },
+                    { value: "c", text: "√3/2" },
+                    { value: "d", text: "1" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 15,
+                text: "ما هي قيمة tan(30°)؟",
+                options: [
+                    { value: "a", text: "1" },
+                    { value: "b", text: "√3" },
+                    { value: "c", text: "1/√3" },
+                    { value: "d", text: "0" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 16,
+                text: "ما هي قيمة tan(60°)؟",
+                options: [
+                    { value: "a", text: "1" },
+                    { value: "b", text: "√3" },
+                    { value: "c", text: "1/√3" },
+                    { value: "d", text: "0" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 17,
+                text: "ما هي العلاقة بين tan و sin و cos؟",
+                options: [
+                    { value: "a", text: "tanθ = sinθ/cosθ" },
+                    { value: "b", text: "tanθ = cosθ/sinθ" },
+                    { value: "c", text: "tanθ = 1/(sinθ+cosθ)" },
+                    { value: "d", text: "tanθ = sinθ+cosθ" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 18,
+                text: "ما هي قيمة sin(0°)؟",
+                options: [
+                    { value: "a", text: "1" },
+                    { value: "b", text: "-1" },
+                    { value: "c", text: "0" },
+                    { value: "d", text: "1/2" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 19,
+                text: "ما هي قيمة cos(180°)؟",
+                options: [
+                    { value: "a", text: "1" },
+                    { value: "b", text: "-1" },
+                    { value: "c", text: "0" },
+                    { value: "d", text: "1/2" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 20,
+                text: "ما هي قيمة sin(270°)؟",
+                options: [
+                    { value: "a", text: "1" },
+                    { value: "b", text: "-1" },
+                    { value: "c", text: "0" },
+                    { value: "d", text: "1/2" }
+                ],
+                correct: "b"
+            }
+        ];
+
+        // تهيئة المتغيرات
+        let currentQuestions = [];
+        let userData = {
+            name: '',
+            phone: '',
+            answers: {},
+            score: 0,
+            timestamp: null
+        };
+        let timeLeft = 45 * 60; // 45 دقيقة بالثواني
+        let timerInterval;
+        let shuffleCountdown = 5;
+        let shuffleTimeout;
+        let examSubmitted = false;
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            shuffleQuestions();
+            startTimer();
+            setupPageVisibilityListener();
+        });
+
+        // دالة لخلط الأسئلة عشوائياً
+        function shuffleQuestions() {
+            const shuffled = [...allQuestions];
+            
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            
+            currentQuestions = shuffled;
+            renderQuestions();
+        }
+
+        // دالة لعرض الأسئلة في الصفحة
+        function renderQuestions() {
+            const quizForm = document.getElementById('quiz-form');
+            const submitButton = document.getElementById('submit-btn');
+            
+            const existingQuestions = quizForm.querySelectorAll('.question');
+            existingQuestions.forEach(q => q.remove());
+            
+            currentQuestions.forEach((question, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                questionElement.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-number">${index + 1}</div>
+                        <div class="question-text">${question.text}</div>
+                    </div>
+                    <div class="options">
+                        ${question.options.map(option => `
+                            <label>
+                                <input type="radio" name="q${question.id}" value="${option.value}">
+                                ${option.text}
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+                
+                quizForm.insertBefore(questionElement, submitButton);
+            });
+        }
+
+        // دالة لبدء المؤقت
+        function startTimer() {
+            const timerElement = document.getElementById('timer');
+            
+            timerInterval = setInterval(() => {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerElement.textContent = `⏱️ الوقت المتبقي: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0 && !examSubmitted) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                } else {
+                    timeLeft--;
+                }
+            }, 1000);
+        }
+
+        // دالة لمراقبة رؤية الصفحة
+        function setupPageVisibilityListener() {
+            document.addEventListener('visibilitychange', function() {
+                if (document.hidden && !examSubmitted) {
+                    showShuffleWarning();
+                } else {
+                    clearTimeout(shuffleTimeout);
+                    document.getElementById('warning').style.display = 'none';
+                }
+            });
+            
+            window.addEventListener('blur', function() {
+                if (!examSubmitted) {
+                    showShuffleWarning();
+                }
+            });
+            
+            window.addEventListener('focus', function() {
+                clearTimeout(shuffleTimeout);
+                document.getElementById('warning').style.display = 'none';
+            });
+        }
+
+        // دالة لعرض تحذير تغيير ترتيب الأسئلة
+        function showShuffleWarning() {
+            const warningElement = document.getElementById('warning');
+            const countdownElement = document.getElementById('countdown');
+            
+            warningElement.style.display = 'block';
+            shuffleCountdown = 5;
+            countdownElement.textContent = shuffleCountdown;
+            
+            const countdownInterval = setInterval(() => {
+                shuffleCountdown--;
+                countdownElement.textContent = shuffleCountdown;
+                
+                if (shuffleCountdown <= 0) {
+                    clearInterval(countdownInterval);
+                    shuffleQuestions();
+                    warningElement.style.display = 'none';
+                }
+            }, 1000);
+        }
+
+        // دالة لجمع الإجابات
+        function collectAnswers() {
+            const answers = {};
+            currentQuestions.forEach(question => {
+                const questionName = 'q' + question.id;
+                const selectedOption = document.querySelector(`input[name=${questionName}]:checked`);
+                answers[questionName] = selectedOption ? selectedOption.value : null;
+            });
+            return answers;
+        }
+
+        // دالة لحساب النتيجة
+        function calculateScore(answers) {
+            let score = 0;
+            currentQuestions.forEach(question => {
+                const questionName = 'q' + question.id;
+                if (answers[questionName] === question.correct) {
+                    score++;
+                }
+            });
+            return score;
+        }
+
+        // دالة لعرض الأسئلة الخاطئة والإجابات الصحيحة
+        function displayWrongAnswers(answers) {
+            const wrongAnswersContainer = document.getElementById('wrong-answers');
+            wrongAnswersContainer.innerHTML = '';
+            
+            let wrongCount = 0;
+            
+            currentQuestions.forEach(question => {
+                const questionName = 'q' + question.id;
+                const userAnswer = answers[questionName];
+                
+                if (userAnswer !== question.correct) {
+                    wrongCount++;
+                    const wrongAnswerElement = document.createElement('div');
+                    wrongAnswerElement.className = 'wrong-answer';
+                    
+                    let userAnswerText = 'لم تجب على هذا السؤال';
+                    if (userAnswer) {
+                        const userOption = question.options.find(opt => opt.value === userAnswer);
+                        userAnswerText = userOption ? userOption.text : userAnswer;
+                    }
+                    
+                    const correctOption = question.options.find(opt => opt.value === question.correct);
+                    const correctAnswerText = correctOption ? correctOption.text : question.correct;
+                    
+                    wrongAnswerElement.innerHTML = `
+                        <div class="question-text">${question.text}</div>
+                        <div class="user-answer">❌ إجابتك: ${userAnswerText}</div>
+                        <div class="correct-answer">✅ الإجابة الصحيحة: ${correctAnswerText}</div>
+                    `;
+                    
+                    wrongAnswersContainer.appendChild(wrongAnswerElement);
+                }
+            });
+            
+            if (wrongCount === 0) {
+                wrongAnswersContainer.innerHTML = '<div style="text-align: center; color: #2a6b3c; font-weight: bold;">🎉 أحسنت! لم توجد إجابات خاطئة</div>';
+            }
+        }
+
+        // دالة لإنشاء بصمة فريدة للنتيجة
+        function createResultHash(userData) {
+            const dataString = `${userData.name}|${userData.phone}|${userData.score}|${userData.timestamp}|${JSON.stringify(userData.answers)}`;
+            let hash = 0;
+            for (let i = 0; i < dataString.length; i++) {
+                const char = dataString.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            const randomId = Math.random().toString(36).substring(2, 15);
+            return `${Math.abs(hash).toString(36)}${randomId}`;
+        }
+
+        // دالة لالتقاط صورة للنتيجة
+        function captureResultImage(userData) {
+            return new Promise((resolve) => {
+                const resultElement = document.createElement('div');
+                resultElement.style.cssText = `
+                    background: white;
+                    padding: 20px;
+                    border-radius: 10px;
+                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                    direction: rtl;
+                    max-width: 600px;
+                    margin: 0 auto;
+                `;
+                
+                const resultHash = createResultHash(userData);
+                
+                resultElement.innerHTML = `
+                    <div style="text-align: center; margin-bottom: 20px; border-bottom: 2px solid #2a6b3c; padding-bottom: 10px;">
+                        <h1 style="color: #2a6b3c; margin-bottom: 10px;">📐 امتحان رياضيات - حساب المثلثات</h1>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <p style="font-weight: bold; color: #2a6b3c; margin-bottom: 5px;">👤 الطالب: ${userData.name}</p>
+                        <p style="font-weight: bold; color: #2a6b3c; margin-bottom: 5px;">📞 الهاتف: ${userData.phone}</p>
+                        <p style="font-weight: bold; color: #2a6b3c; margin-bottom: 5px;">📅 تاريخ الإرسال: ${new Date(userData.timestamp).toLocaleString('ar-SA')}</p>
+                    </div>
+                    
+                    <div style="background: #f5f2ee; padding: 15px; border-radius: 10px; text-align: center; margin-bottom: 20px;">
+                        <h2 style="color: #2a6b3c; margin: 0;">النتيجة: ${userData.score} من ${currentQuestions.length}</h2>
+                        <p style="color: #666; margin: 5px 0 0;">${(userData.score / currentQuestions.length * 100).toFixed(1)}%</p>
+                    </div>
+                    
+                    <div style="font-size: 12px; color: #999; text-align: center; margin-top: 20px;">
+                        <p>رمز التحقق: ${resultHash}</p>
+                        <p>© 2025 امتحان رياضيات. جميع الحقوق محفوظة.</p>
+                    </div>
+                `;
+                
+                document.body.appendChild(resultElement);
+                
+                html2canvas(resultElement).then(canvas => {
+                    const image = canvas.toDataURL('image/png');
+                    document.body.removeChild(resultElement);
+                    resolve({image, hash: resultHash});
+                });
+            });
+        }
+
+        // دالة لإرسال النتيجة عبر واتساب
+        async function sendResultsAsImage(userData) {
+            try {
+                const whatsappNumber = "201206190566";
+                const {image, hash} = await captureResultImage(userData);
+                
+                const message = `نتيجة امتحان رياضيات - حساب المثلثات%0A%0A👤 الطالب: ${userData.name}%0A📞 الهاتف: ${userData.phone}%0A📅 تاريخ الإرسال: ${new Date(userData.timestamp).toLocaleString('ar-SA')}%0A🏆 النتيجة: ${userData.score} من ${currentQuestions.length} (${(userData.score / currentQuestions.length * 100).toFixed(1)}%)%0A%0A🔒 رمز التحقق: ${hash}%0A%0A📐 امتحان رياضيات - حساب المثلثات`;
+
+                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+                
+                // إنشاء عنصر رابط لتحميل الصورة
+                const downloadLink = document.createElement('a');
+                downloadLink.href = image;
+                downloadLink.download = `نتيجة_${userData.name}_${new Date().getTime()}.png`;
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                document.body.removeChild(downloadLink);
+                
+                // فتح رابط واتساب
+                window.open(whatsappUrl, '_blank');
+            } catch (error) {
+                console.error('خطأ في إرسال النتيجة:', error);
+                alert('حدث خطأ أثناء محاولة إرسال النتيجة. يرجى المحاولة مرة أخرى.');
+            }
+        }
+
+        // دالة لتقديم الامتحان
+        function submitExam() {
+            if (examSubmitted) return;
+            
+            examSubmitted = true;
+            clearInterval(timerInterval);
+            
+            const userName = document.getElementById('user-name').value.trim();
+            const userPhone = document.getElementById('user-phone').value.trim();
+            
+            if (!userName) {
+                alert('يرجى إدخال اسمك قبل إنهاء الامتحان.');
+                examSubmitted = false;
+                return;
+            }
+            
+            if (!userPhone || userPhone === '+20') {
+                alert('يرجى إدخال رقم هاتف صحيح قبل إنهاء الامتحان.');
+                examSubmitted = false;
+                return;
+            }
+            
+            userData.name = userName;
+            userData.phone = userPhone;
+            userData.answers = collectAnswers();
+            userData.score = calculateScore(userData.answers);
+            userData.timestamp = new Date().toISOString();
+            
+            // عرض النتيجة
+            const resultsElement = document.getElementById('results');
+            const scoreElement = document.getElementById('score');
+            scoreElement.textContent = `🏆 النتيجة: ${userData.score} من ${currentQuestions.length} (${(userData.score / currentQuestions.length * 100).toFixed(1)}%)`;
+            resultsElement.style.display = 'block';
+            
+            // عرض الأسئلة الخاطئة والإجابات الصحيحة
+            displayWrongAnswers(userData.answers);
+            
+            // إخفاء نموذج الامتحان
+            document.getElementById('quiz-form').style.display = 'none';
+            
+            // إضافة حدث لإرسال النتيجة عبر واتساب
+            document.getElementById('send-btn').addEventListener('click', function() {
+                sendResultsAsImage(userData);
+            });
+            
+            // التقاط صورة للنتيجة تلقائياً وإرسالها
+            setTimeout(() => {
+                sendResultsAsImage(userData);
+            }, 2000);
+        }
+
+        // إضافة حدث لزر إنهاء الامتحان
+        document.getElementById('submit-btn').addEventListener('click', submitExam);
+    </script>
+</body>
+</html>
